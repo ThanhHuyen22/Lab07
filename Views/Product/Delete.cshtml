@@ -1,0 +1,54 @@
+@model Lab07.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="page-card">
+    <div class="page-title">
+        <div>
+            <h2>Xóa sản phẩm</h2>
+            <p class="page-subtitle">Vui lòng kiểm tra kỹ trước khi xóa sản phẩm.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-warning rounded-3">
+        Bạn có chắc muốn xóa sản phẩm <strong>@Model.ProductName</strong> không?
+    </div>
+
+    <div class="table-wrap mb-4">
+        <table class="table">
+            <tr>
+                <th style="width: 220px;">Tên sản phẩm</th>
+                <td>@Model.ProductName</td>
+            </tr>
+            <tr>
+                <th>Giá</th>
+                <td class="price-text">@Model.Price.ToString("N0") VNĐ</td>
+            </tr>
+            <tr>
+                <th>Loại</th>
+                <td>@Model.Category?.CategoryName</td>
+            </tr>
+            <tr>
+                <th>Hình ảnh</th>
+                <td>
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="~/images/@Model.ImageUrl" class="current-product-img" alt="@Model.ProductName" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Không có ảnh</span>
+                    }
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <form asp-action="Delete" method="post" class="d-flex gap-2">
+        <input type="hidden" asp-for="ProductId" />
+        <button type="submit" class="btn btn-danger">Xóa sản phẩm</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

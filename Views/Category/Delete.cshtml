@@ -1,0 +1,37 @@
+@model Lab07.Models.Category
+
+@{
+    ViewData["Title"] = "Xóa loại sản phẩm";
+}
+
+<div class="page-card">
+    <div class="page-title">
+        <div>
+            <h2>Xóa loại sản phẩm</h2>
+            <p class="page-subtitle">Hãy đảm bảo loại sản phẩm này không còn được sử dụng.</p>
+        </div>
+    </div>
+
+    <div class="alert alert-warning rounded-3">
+        Bạn có chắc muốn xóa loại sản phẩm <strong>@Model.CategoryName</strong> không?
+    </div>
+
+    <div class="table-wrap mb-4">
+        <table class="table">
+            <tr>
+                <th style="width: 220px;">Mã loại</th>
+                <td>@Model.CategoryId</td>
+            </tr>
+            <tr>
+                <th>Tên loại</th>
+                <td>@Model.CategoryName</td>
+            </tr>
+        </table>
+    </div>
+
+    <form asp-action="Delete" method="post" class="d-flex gap-2">
+        <input type="hidden" asp-for="CategoryId" />
+        <button type="submit" class="btn btn-danger">Xóa loại sản phẩm</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

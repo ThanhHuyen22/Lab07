@@ -1,0 +1,31 @@
+@model Lab07.Models.Category
+
+@{
+    ViewData["Title"] = "Thêm loại sản phẩm";
+}
+
+<div class="page-card">
+    <div class="page-title">
+        <div>
+            <h2>Thêm loại sản phẩm</h2>
+            <p class="page-subtitle">Tạo phân loại để nhóm các sản phẩm cùng loại.</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-4">
+            <label asp-for="CategoryName" class="form-label">Tên loại sản phẩm</label>
+            <input asp-for="CategoryName" class="form-control" placeholder="Ví dụ: Son môi" />
+            <span asp-validation-for="CategoryName" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Lưu loại sản phẩm</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

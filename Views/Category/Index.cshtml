@@ -1,0 +1,53 @@
+@model List<Lab07.Models.Category>
+
+@{
+    ViewData["Title"] = "Loại sản phẩm";
+}
+
+<div class="page-card">
+    <div class="page-title">
+        <div>
+            <h2>Danh sách loại sản phẩm</h2>
+            <p class="page-subtitle">Quản lý các nhóm phân loại sản phẩm.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">+ Thêm loại sản phẩm</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th style="width:160px">Mã loại</th>
+                    <th>Tên loại</th>
+                    <th style="width:170px">Chức năng</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.CategoryId</td>
+                            <td><span class="badge-soft">@item.CategoryName</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-warning btn-sm">Sửa</a>
+                                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-danger btn-sm">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center py-5 text-muted">Chưa có loại sản phẩm nào</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
